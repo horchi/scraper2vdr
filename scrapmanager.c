@@ -709,7 +709,10 @@ bool cScrapManager::GetPosterBanner(ScraperGetPosterBanner *call) {
 		if (v.episodeId > 0) {
 			s->GetSeasonPoster(v.episodeId, &call->poster);
 		}
-		return found;
+		// no season poster (unknown episode or no poster of its season) -> use the series poster
+		if (call->poster.path.empty())
+			s->GetPoster(&call->poster);
+		return found || !call->poster.path.empty();
 	} else if (v.movieId > 0) {
 		call->type = tMovie;
 		map<int, cMovieDbMovie*>::iterator hitMovies = movies.find(v.movieId);
@@ -755,7 +758,10 @@ bool cScrapManager::GetPosterBannerV2(ScraperGetPosterBannerV2 *call) {
 		if (v.episodeId > 0) {
 			s->GetSeasonPoster(v.episodeId, &call->poster);
 		}
-		return found;
+		// no season poster (unknown episode or no poster of its season) -> use the series poster
+		if (call->poster.path.empty())
+			s->GetPoster(&call->poster);
+		return found || !call->poster.path.empty();
 	} else if (v.movieId > 0) {
 		call->type = tMovie;
 		map<int, cMovieDbMovie*>::iterator hitMovies = movies.find(v.movieId);

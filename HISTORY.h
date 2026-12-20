@@ -5,9 +5,9 @@
  *
  */
 
-#define _VERSION     "1.1.4"
+#define _VERSION     "1.1.5"
 
-#define VERSION_DATE "17.11.2026"
+#define VERSION_DATE "19.12.2026"
 
 #define DB_API       5
 
@@ -19,6 +19,9 @@
 
 /*
  * ------------------------------------
+
+2026-12-19: version 1.1.5 (horchi)
+   - change: series poster is delivered if its season has no poster (missing pictures in the skindesigner lists)
 
 2026-11-17: version 1.1.4 (horchi)
    - bugfix: Added mutex to protect the scraper data (maps, series and movies) against
